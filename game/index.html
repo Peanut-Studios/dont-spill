@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Spill</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2323807c'/%3E%3Cg stroke='%231d1512' stroke-width='1.6' fill='%23fffaf0'%3E%3Cellipse cx='15' cy='25' rx='10' ry='3.4'/%3E%3Cellipse cx='15.6' cy='20' rx='10' ry='3.4'/%3E%3Cellipse cx='17' cy='15' rx='10' ry='3.4'/%3E%3Cellipse cx='19.4' cy='10' rx='10' ry='3.4' fill='%23d9472b'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body class="title">
+<canvas id="view"></canvas>
+<div id="iris"></div>
+<div id="hud">
+  <div id="money"><b id="cash">$0</b><div id="bar"><i id="fill"></i><s></s><s></s><s></s></div></div>
+  <div id="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="face"/><path id="wedge"/><circle cx="50" cy="50" r="45" class="edge"/><g id="ticks"></g></svg><b id="secs">60</b></div>
+  <div id="tag"><b id="tagN">0</b><span id="tagPay">$0</span></div>
+  <div id="floats"></div>
+  <div id="shout"></div>
+  <div id="hint"></div>
+  <button id="pauseBtn" class="round" data-act="pause" aria-label="Pause"><i></i><i></i></button>
+</div>
+<div id="front">
+  <h1><span>Don't</span><span>Spill</span></h1>
+  <p>Stack the plates. Reach the kitchen.</p>
+  <div class="row" id="frontRow"></div>
+</div>
+<div id="page"><div id="sheet"></div></div>
+<div id="toast"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

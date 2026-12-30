@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>cover</title>
+<script type="importmap">{"imports":{"three":"/game/vendor/three/three.module.js"}}</script>
+<style>@font-face{font-family:'Oleo Script';font-weight:700;src:url(/game/assets/fonts/OleoScript.woff2)}html,body{margin:0;width:630px;height:500px;overflow:hidden;background:#1d1512}canvas{position:absolute;left:0;top:0;width:630px;height:500px}h1{position:absolute;left:22px;top:30px;margin:0;font:700 118px/.82 'Oleo Script';color:#d9472b;-webkit-text-stroke:14px #fff8e6;paint-order:stroke fill;transform:rotate(-7deg);transform-origin:0 50%;filter:drop-shadow(0 5px 0 #1d1512)}h1 span{display:block;margin-left:44px}</style>
+<canvas id="c"></canvas><h1>Don't<span>Spill</span></h1>
+<script type="module">
+// The itch.io cover: far too many plates, and the top ones have had enough.
+import { Scene } from '/game/js/scene.js'; import { Shift } from '/game/js/logic.js'; import { roomOf } from '/game/js/rooms.js';
+await document.fonts.load("700 128px 'Oleo Script'"); const scene = new Scene(document.getElementById('c'), { px: 1 }); const s = new Shift(roomOf('bistro')); s.began = true; s.t = 1; s.step(); s.w.x = s.w.px = 2.1; s.w.z = s.w.pz = 0.15; s.w.vx = 1.6; s.w.walked = 0.35; s.w.face = 0.5;
+for (let i = 0; i < 25; i++) s.tower.add('plate'); s.tower.items.forEach((it, i) => { it.ox = Math.sin(i * 2.3) * 0.03; it.oz = Math.cos(i * 1.7) * 0.02; }); s.tower.lx = s.tower.px = 0.24; s.tower.bx = s.tower.pbx = 0.07; s.drain();
+scene.open(s); scene.focus = { x: 1.15, z: 0.1, y: 1.15, zoom: 3.7, full: true }; scene.zoom = 3.7; scene.look = { x: 1.15, z: 0.1 }; scene.face = 0.95; scene.aim(0); const items = Array.from({ length: 5 }, () => ({ k: 'plate', ox: 0, oz: 0 })); scene.handle({ t: 'slip', items, n: 5, left: 25, from: 30, x: s.w.x, z: s.w.z, lx: 0.5, lz: 0.02, vx: 0.8, vz: 0 });
+for (let i = 0; i < 9; i++) scene.draw(0.02, 1); scene.shake = 0; scene.draw(0.001, 1); document.body.dataset.ready = '1';
+</script>
